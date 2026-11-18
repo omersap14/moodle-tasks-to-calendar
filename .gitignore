@@ -1,0 +1,7 @@
+.env
+.venv/
+.idea/
+credentials.json
+token.json
+run_log.txt
+__pycache__/
