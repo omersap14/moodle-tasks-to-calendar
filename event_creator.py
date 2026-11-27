@@ -1,6 +1,7 @@
 import sys
 import os
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 # --log: write all output (incl. tracebacks) to run_log.txt; needed under pythonw, which has no console
 if "--log" in sys.argv:
@@ -8,17 +9,23 @@ if "--log" in sys.argv:
     sys.stdout = sys.stderr = open(log_path, "a", encoding="utf-8", buffering=1)
     print(f"==== {datetime.now():%a %d/%m/%Y %H:%M}")
 
+from dotenv import load_dotenv
+#check env vars exist
+load_dotenv()
+calendar_ID = os.environ.get("myCalendar_ID")
+if not calendar_ID:
+    print("myCalendar_ID missing from .env")
+    sys.exit(1)
+
 from data_scrape import get_tasks, driver
 from datetime import datetime as dt, timedelta
-import os
-import sys
-from dotenv import load_dotenv
 from quickstart import main as get_calendar_service
 
 def time_to_standard(date,time,delta=0):
+    il = ZoneInfo("Asia/jerusalem")
     extract = dt.strptime(f"{date.strip()} {time.strip()}", "%d-%m-%y %H:%M")
     extract = extract + timedelta(hours=delta)
-    add_tz = extract.astimezone()
+    add_tz = extract.replace(tzinfo=il)
     formatted = add_tz.isoformat()
     return formatted
 
@@ -70,8 +77,8 @@ def break_to_info(my_tasks):
         print("\n\n",organized_tasks[i])
         course_name = organized_tasks[i][2]
         date_time = organized_tasks[i][3].split(",")
-        due_date_str = date_time[0].strip("עד:")
-        due_time_str = date_time[1].strip(":")
+        due_date_str = date_time[0].removeprefix("עד:").strip()
+        due_time_str = date_time[1].removeprefix(":").strip()
         ex_num=organized_tasks[i][1]
         i=i+1
         print(f" course is: {course_name}\n due date is: {due_date_str}\n due time is: {due_time_str}\n excersize num is: {ex_num}\n")
@@ -133,22 +140,19 @@ def get_existing(service, calendar_id, event):
         ).execute()
     return found.get("items", [])
 
+def main():
+    try:
+        my_tasks = get_tasks()
+        organized_events = break_to_info(my_tasks)
+        add_events_to_calendar(organized_events,calendar_ID)
+        sync_submitted(calendar_ID, {e["extendedProperties"]["private"]["taskKey"] for e in organized_events})
+    finally:
+        driver.quit()
 
 
-my_tasks = get_tasks()
-organized_tasks = []
-organized_events = break_to_info(my_tasks)
-load_dotenv()
-calendar_ID = os.environ.get("myCalendar_ID")
 
-if not calendar_ID:
-    print("myCalendar_ID missing from .env")
-    driver.quit()
-    sys.exit(1)
+if __name__ == "__main__":
+    organized_tasks = []
+    main()
 
-add_events_to_calendar(organized_events,calendar_ID)
-sync_submitted(calendar_ID, {e["extendedProperties"]["private"]["taskKey"] for e in organized_events})
-
-
-driver.quit()
 

@@ -15,7 +15,7 @@ def main():
     creds = None
 
     if os.path.exists('token.json'):
-        creds = Credentials.from_authorized_user_file("token.json")
+        creds = Credentials.from_authorized_user_file("token.json", SCOPES)
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
@@ -31,7 +31,7 @@ def main():
         return service
 
     except HttpError as error:
-        print("An error occurred: {}",error)
+        print(f"An error occurred: {error}")
 
 
 if __name__ == '__main__':

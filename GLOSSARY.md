@@ -21,5 +21,13 @@ The Google Calendar event that mirrors exactly one Assignment.
 _Avoid_: Event (on its own), task event
 
 **Assignment Key**:
-The identifier that links a Calendar Event to its Assignment. It stays the same when the Deadline moves.
+Moodle's own identifier for an Assignment, stored on its Calendar Event to link the two. It stays the same when the Deadline moves or the Assignment Title changes.
 _Avoid_: Task key, taskKey
+
+**Submission Status**:
+What the Assignment's own Moodle page says about whether it has been handed in.
+_Avoid_: Status (on its own)
+
+**Submitted**:
+An Assignment whose Submission Status says it has been handed in. Disappearing from the dashboard alone does not make an Assignment Submitted.
+_Avoid_: Done, completed, gone from Moodle
