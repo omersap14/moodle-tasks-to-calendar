@@ -1,4 +1,4 @@
-$dir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$dir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
 $action = New-ScheduledTaskAction -Execute "$dir\.venv\Scripts\pythonw.exe" -Argument "event_creator.py --headless --log" -WorkingDirectory $dir
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive

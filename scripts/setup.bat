@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo === TasksToCalendar setup ===
 
 where py >nul 2>&1 && (set PY=py -3) || (where python >nul 2>&1 && (set PY=python) || (
@@ -24,7 +24,7 @@ if not exist "credentials.json" (
   echo credentials.json is missing. Create it:
   echo   1. https://console.cloud.google.com/ - create/select a project
   echo   2. APIs ^& Services - Library - enable "Google Calendar API"
-  echo   3. OAuth consent screen - External - add your Gmail as a Test user
+  echo   3. OAuth consent screen - External - then Publish app ^(In production^), or sign-in expires every 7 days
   echo   4. Credentials - Create credentials - OAuth client ID - type "Desktop app"
   echo   5. Download the JSON, rename it to credentials.json, put it in this folder
   echo Then run setup.bat again.
@@ -34,8 +34,11 @@ if not exist "credentials.json" (
 echo [3/4] Google sign-in ^(a browser window will open^)...
 ".venv\Scripts\python.exe" quickstart.py || (pause & exit /b 1)
 
-echo [3b] Test run - Firefox will open and log in to Moodle...
-".venv\Scripts\python.exe" event_creator.py
+echo [3b] Dry run - Firefox opens and logs in to Moodle; nothing is written to your calendar...
+".venv\Scripts\python.exe" event_creator.py --dry-run || (pause & exit /b 1)
+echo.
+echo Real run:
+".venv\Scripts\python.exe" event_creator.py --headless || (pause & exit /b 1)
 echo.
 echo Second run to confirm no duplicates:
 ".venv\Scripts\python.exe" event_creator.py --headless
