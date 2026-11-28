@@ -9,3 +9,4 @@ __pycache__/
 # personal working notes
 TasksToCalendar - *.md
 token.tmp
+TasksToCalendar - *.html
