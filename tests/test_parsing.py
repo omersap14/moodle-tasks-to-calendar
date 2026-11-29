@@ -5,7 +5,14 @@ from datetime import timedelta
 import pytest
 from bs4 import BeautifulSoup
 
-from parsing import ISRAEL, Assignment, ParseError, card_lines, parse_assignment, parse_deadline
+from parse_to_assignments import (
+    ISRAEL,
+    Assignment,
+    ParseError,
+    card_lines,
+    parse_assignment,
+    parse_deadline,
+)
 
 CARD_HTML = """
 <div id="action_div">

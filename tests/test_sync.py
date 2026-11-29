@@ -4,7 +4,7 @@ from datetime import datetime, timedelta
 
 from bs4 import BeautifulSoup
 
-from event_creator import (
+from main_sync import (
     OPEN_COLOR,
     SUBMITTED_COLOR,
     SUBMITTED_PREFIX,
@@ -12,7 +12,7 @@ from event_creator import (
     plan_changes,
     read_assignments,
 )
-from parsing import ISRAEL, Assignment
+from parse_to_assignments import ISRAEL, Assignment
 
 NOW = datetime(2026, 11, 20, 12, 0, tzinfo=ISRAEL)
 

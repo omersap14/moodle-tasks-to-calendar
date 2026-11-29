@@ -12,9 +12,9 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from data_scrape import get_tasks, login, make_driver
-from parsing import Assignment, ParseError, card_lines, parse_assignment
-from quickstart import get_calendar_service
+from google_auth import get_calendar_service
+from moodle_login import get_tasks, login, make_driver
+from parse_to_assignments import Assignment, ParseError, card_lines, parse_assignment
 
 log = logging.getLogger("tasks_to_calendar")
 
