@@ -5,6 +5,7 @@ credentials.json
 token.json
 run_log.txt
 __pycache__/
+GLOSSARY.md
 
 # personal working notes
 TasksToCalendar - *.md
