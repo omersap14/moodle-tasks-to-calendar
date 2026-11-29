@@ -15,7 +15,7 @@ from googleapiclient.discovery import Resource, build
 log = logging.getLogger(__name__)
 
 SCOPES = ["https://www.googleapis.com/auth/calendar"]
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parents[1]  # the project root, one level above this folder
 TOKEN_FILE = PROJECT_DIR / "token.json"
 CREDENTIALS_FILE = PROJECT_DIR / "credentials.json"
 

@@ -32,16 +32,16 @@ if not exist "credentials.json" (
 )
 
 echo [3/4] Google sign-in ^(a browser window will open^)...
-".venv\Scripts\python.exe" google_auth.py || (pause & exit /b 1)
+".venv\Scripts\python.exe" "py modules\google_auth.py" || (pause & exit /b 1)
 
 echo [3b] Dry run - Firefox opens and logs in to Moodle; nothing is written to your calendar...
-".venv\Scripts\python.exe" main_sync.py --dry-run || (pause & exit /b 1)
+".venv\Scripts\python.exe" "py modules\main_sync.py" --dry-run || (pause & exit /b 1)
 echo.
 echo Real run:
-".venv\Scripts\python.exe" main_sync.py --headless || (pause & exit /b 1)
+".venv\Scripts\python.exe" "py modules\main_sync.py" --headless || (pause & exit /b 1)
 echo.
 echo Second run to confirm no duplicates:
-".venv\Scripts\python.exe" main_sync.py --headless
+".venv\Scripts\python.exe" "py modules\main_sync.py" --headless
 
 echo [4/4] Registering scheduled task...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0register_task.ps1"

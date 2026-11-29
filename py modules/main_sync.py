@@ -18,7 +18,7 @@ from parse_to_assignments import Assignment, ParseError, card_lines, parse_assig
 
 log = logging.getLogger("tasks_to_calendar")
 
-PROJECT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = Path(__file__).resolve().parents[1]  # the project root, one level above this folder
 LOG_FILE = PROJECT_DIR / "run_log.txt"
 REQUIRED_SETTINGS = ("uni_username", "uni_ID", "uni_password", "myCalendar_ID")
 

@@ -16,10 +16,12 @@ Automatically syncs Tel Aviv University Moodle assignment deadlines into Google 
 ## Run it
 
 ```
-python main_sync.py [--headless] [--dry-run] [--log] [--verbose]
+python "py modules\main_sync.py" [--headless] [--dry-run] [--log] [--verbose]
 ```
 
-`--dry-run` shows what would change in your calendar without changing it. Try it first. `python main_sync.py --help` lists all flags.
+`--dry-run` shows what would change in your calendar without changing it. Try it first. `python "py modules\main_sync.py" --help` lists all flags.
+
+The code lives in the `py modules` folder; `.env`, `credentials.json`, `token.json` and `run_log.txt` stay in the project root.
 
 ## Setup (Windows)
 
@@ -50,9 +52,9 @@ In Google Calendar, open the calendar's **Settings and sharing** → **Integrate
 |Message in `run_log.txt`|Cause|Fix|
 |-|-|-|
 |`Could not get geckodriver online ... Using cached`|The laptop was offline when the run started.|Nothing: the cached driver is used. If no cached driver exists, connect and run once.|
-|`Moodle login failed: check the values in .env`|Wrong username, ID or password, or TAU's login page changed.|Fix `.env`, then run `python main_sync.py --dry-run`.|
+|`Moodle login failed: check the values in .env`|Wrong username, ID or password, or TAU's login page changed.|Fix `.env`, then run `python "py modules\main_sync.py" --dry-run`.|
 |`Moodle dashboard did not load`|Moodle was slow or down.|Nothing is changed that day. It runs again tomorrow.|
-|`Google sign-in expired: run scripts\setup.bat to sign in again`|The Google token can no longer be refreshed (often the 7-day "Testing" limit).|Publish the consent screen (step 4 above), then run `python google_auth.py`.|
+|`Google sign-in expired: run scripts\setup.bat to sign in again`|The Google token can no longer be refreshed (often the 7-day "Testing" limit).|Publish the consent screen (step 4 above), then run `python "py modules\google_auth.py"`.|
 |`Missing from .env: ...`|A value in `.env` is empty.|Fill in the names listed.|
 |`Skipping an Assignment card`|Moodle showed a card in an unexpected format.|The other assignments still sync. Run with `--verbose` and open an issue with the card's text.|
 

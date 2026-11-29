@@ -1,5 +1,5 @@
 $dir = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$action = New-ScheduledTaskAction -Execute "$dir\.venv\Scripts\pythonw.exe" -Argument "main_sync.py --headless --log" -WorkingDirectory $dir
+$action = New-ScheduledTaskAction -Execute "$dir\.venv\Scripts\pythonw.exe" -Argument '"py modules\main_sync.py" --headless --log' -WorkingDirectory $dir
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
 $daily = New-ScheduledTaskTrigger -Daily -At 08:00
