@@ -1,6 +1,6 @@
 # TasksToCalendar
 
-<!-- After publishing, add the CI badge: !\[tests](https://github.com/<user>/<repo>/actions/workflows/tests.yml/badge.svg) -->
+[![tests](https://github.com/omersap14/moodle-tasks-to-calendar/actions/workflows/tests.yml/badge.svg)](https://github.com/omersap14/moodle-tasks-to-calendar/actions/workflows/tests.yml)
 
 Automatically syncs Tel Aviv University Moodle assignment deadlines into Google Calendar.
 
